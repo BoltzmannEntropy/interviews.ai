@@ -209,6 +209,17 @@ Thank you to all the readers who pointed out these issues.
 1. Page 78,  Solution number **SOL-64** , the OnOffLayer is off only if at least 150 out of 200 neurons are off. Therefore, this may be represented as a Binomial distribution  and the probability for the layer to be off is :
 ![2020-12-24 21_08_52-E__Sync_branded_interviews.ai_amazon_21-12-2020_chap_bayes.tex - TeXstudio.png](https://images.squarespace-cdn.com/content/v1/5c33c435f93fd4233f157b43/1608836963860-U8ZD3L5L4IL5QKOAUZD8/2020-12-24+21_08_52-E__Sync_branded_interviews.ai_amazon_21-12-2020_chap_bayes.tex+-+TeXstudio.png?format=750w)
 
+**Reader-reported corrections for later printings:**
+
+1. **SOL-120** ([issue #15](https://github.com/BoltzmannEntropy/interviews.ai/issues/15)): the sigmoid backward pass must use the sigmoid output, not the input `x`, when computing the derivative:
+
+   ```python
+   def backward(self, grad):
+       sigmoid_output = self.forward(self.x)
+       grad_input = sigmoid_output * (1 - sigmoid_output) * grad
+       return grad_input
+   ```
+
 </details>
 
 ---
